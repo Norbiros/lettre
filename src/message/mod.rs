@@ -220,6 +220,7 @@ use crate::{
     message::header::{ContentTransferEncoding, Header, Headers, MailboxesHeader},
     Error as EmailError,
 };
+use crate::message::header::{HeaderName, HeaderValue};
 
 const DEFAULT_MESSAGE_ID_DOMAIN: &str = "localhost";
 
@@ -366,6 +367,12 @@ impl MessageBuilder {
     /// Set custom header to message
     pub fn header<H: Header>(mut self, header: H) -> Self {
         self.headers.set(header);
+        self
+    }
+
+    /// Set raw custom header to message
+    pub fn raw_header<H: Header>(mut self, name: HeaderName, value: String) -> Self {
+        self.headers.insert_raw(HeaderValue::new(name, value));
         self
     }
 
